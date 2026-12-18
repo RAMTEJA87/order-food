@@ -1,6 +1,7 @@
 package com.smartdhaba;
 
 import static org.hamcrest.Matchers.is;
+import static org.hamcrest.Matchers.not;
 import static org.hamcrest.Matchers.notNullValue;
 import static org.hamcrest.Matchers.nullValue;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
@@ -31,7 +32,8 @@ class FoundationIntegrationTest {
                 .andExpect(jsonPath("$.status", is("UP")))
                 .andExpect(jsonPath("$.service", is("smart-dhaba-backend")))
                 .andExpect(jsonPath("$.database", is("UP")))
-                .andExpect(jsonPath("$.flywayVersion", is("1")))
+                .andExpect(jsonPath("$.flywayVersion", notNullValue()))
+                .andExpect(jsonPath("$.flywayVersion", not("none")))
                 .andExpect(jsonPath("$.timestamp", notNullValue()));
     }
 

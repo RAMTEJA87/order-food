@@ -40,6 +40,27 @@ Checks backend availability, database connectivity (`SELECT 1`), and current Fly
 
 Returns active white-label restaurant metadata from `restaurant_settings` (never hardcoded in frontend).
 
+## Phase 3 Endpoints — Menu & Review Flags
+
+### `GET /api/v1/menu` (Public)
+Query params: `?lang=en|te`, `?diet=VEG|NON_VEG|EGG`, `?q=<search>`, `?category=<slug>`
+Returns `lastPriceUpdate`, ordered `categories`, `addons`, and filtered `items` (with `variants` and `comboComponents`).
+
+### `GET /api/v1/menu/{id}` (Public)
+Returns a single `MenuItemDto` by UUID (`404` if not found).
+
+### `GET /api/v1/categories` (Public)
+Returns active categories ordered by `sortOrder` (supports `?lang=en|te`).
+
+### `GET /api/v1/specials` (Public)
+Returns active `DailySpecialDto` entries for the current IST date.
+
+### `GET /api/v1/addons` (Public)
+Returns all `menu_item_addons` ordered by `sortOrder`.
+
+### `GET /api/v1/admin/menu/review-flags` (Role: `ADMIN`)
+Returns items needing owner review (`needsOwnerReview = true`), unreviewed Telugu translations (`teReviewed = false`), and flagged add-ons.
+
 **Response `200 OK`:**
 
 ```json
