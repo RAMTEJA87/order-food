@@ -1,0 +1,29 @@
+@import "tailwindcss";
+
+@theme {
+  --color-forest-green: #244C38;
+  --color-deep-green: #183728;
+  --color-earthy-brown: #79543A;
+  --color-dark-brown: #3D3328;
+  --color-warm-cream: #F4EBDD;
+  --color-light-cream: #FFFDF7;
+  --color-muted-mustard: #D8A85B;
+  --color-soft-sage: #DCE5D9;
+  --color-terracotta: #B66C4B;
+
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-sans: "Inter", "Noto Sans Telugu", system-ui, -apple-system, sans-serif;
+  --font-telugu: "Noto Sans Telugu", "Inter", sans-serif;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-warm-cream);
+    color: var(--color-dark-brown);
+  }
+
+  h1, h2, h3, .font-editorial {
+    font-family: var(--font-display);
+  }
+}

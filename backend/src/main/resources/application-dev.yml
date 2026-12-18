@@ -1,0 +1,4 @@
+logging:
+  level:
+    com.smartdhaba: DEBUG
+    org.flywaydb: INFO
