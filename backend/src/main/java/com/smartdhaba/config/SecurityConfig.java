@@ -38,7 +38,18 @@ public class SecurityConfig {
             .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
             .authorizeHttpRequests(auth -> auth
                 .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
-                .requestMatchers(HttpMethod.GET, "/api/v1/health", "/api/v1/settings/public", "/actuator/health").permitAll()
+                .requestMatchers(
+                        HttpMethod.GET,
+                        "/api/v1/health",
+                        "/api/v1/settings/public",
+                        "/api/v1/menu",
+                        "/api/v1/menu/**",
+                        "/api/v1/categories",
+                        "/api/v1/specials",
+                        "/api/v1/addons",
+                        "/actuator/health"
+                ).permitAll()
+                .requestMatchers("/api/v1/admin/**").hasRole("ADMIN")
                 .anyRequest().authenticated()
             )
             .exceptionHandling(ex -> ex

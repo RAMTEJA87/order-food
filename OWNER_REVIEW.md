@@ -1,21 +1,44 @@
 # Owner Review Checklist
 
-Items from the Hotel Green Zone source menu card and business profile that require owner confirmation or pricing input. None of these block development — stated defaults are applied until updated in Admin.
+Items from the Hotel Green Zone source menu card and business profile requiring owner confirmation or pricing input. All items are exposed programmatically via `GET /api/v1/admin/menu/review-flags` and can be corrected in one click from the Admin Menu screen (Phase 8).
 
-## Configuration & Settings (Section 2 & 11)
+## 1. Business & Tax Settings (`restaurant_settings`)
 
-- **GSTIN**: Left empty (`NULL`) in `restaurant_settings`. Owner to enter once confirmed.
-- **GST Percentage & Service Charge**: Left empty (`NULL`) in `restaurant_settings`. No taxes are invented or charged until configured.
-- **Beverage / Drinks List**: No beverages, desserts, or sides are printed on the source menu card. An empty **Drinks** category will be created in Phase 3 for Admin population.
-- **Add-on Prices**: Extra gravy, extra butter, extra cheese, extra egg, and extra raita will be seeded in Phase 3 with `NULL` price and `is_available=false` until the owner sets prices.
+- **GSTIN**: Left empty (`NULL`). Never invented.
+- **GST Percentage & Service Charge**: Left empty (`NULL`). No tax or service charge is applied until configured by the owner.
+- **Beverages / Desserts / Sides**: None printed on the source menu card. Created an empty **Drinks** category (`station=BEVERAGE`, `sort_order=13`) for the owner to populate.
 
-## Menu Card Items Requiring Review (to be seeded & flagged in Phase 3)
+## 2. Add-ons (`menu_item_addons`)
 
-| Item / Issue | Current Handling | Owner Action Needed |
+Seeded with `price_paise = NULL`, `is_available = false`, and `needs_owner_review = true`:
+- Extra Gravy (`extra-gravy`)
+- Extra Butter (`extra-butter`)
+- Extra Cheese (`extra-cheese`)
+- Extra Egg (`extra-egg`)
+- Extra Raita (`extra-raita`)
+
+## 3. Flagged Menu Items (`menu_items`)
+
+| Item / Issue | Seeded State | Owner Action Needed |
 | --- | --- | --- |
-| **Pepper Fish (₹450)** | Seeded at ₹450, `is_available=false`, `needs_owner_review=true` (other fish dishes are ₹240–₹250). | Confirm price or update in Admin Menu Editor. |
-| **Chilli Mutton (price cut off)** | Seeded with `NULL` price, `is_available=false`, `needs_owner_review=true`. Never shown as ₹0 or orderable. | Set actual price (check if ₹450 like Mutton 65) and enable availability. |
-| **Thiphy Paneer (₹250)** | Kept spelling as printed, `needs_owner_review=true`. | Confirm exact dish name. |
-| **Combo Soft Drinks ("250 ml Soft Drinks 2")** | Interpreted as 2 drinks of 250 ml in combo description text, `needs_owner_review=true`. | Confirm combo drink inclusion wording. |
-| **Spelling Corrections** | Curd Ruce → Curd Rice, Drumstic → Drumstick, Sezvan → Schezwan, Capcicum → Capsicum, Kaaju/Kaju → Kaju, Chill Prawns → Chilli Prawns, Peace → Piece, Manchew → Manchow, Moglai → Mughlai. | Review in Admin; may revert if preferred. |
-| **Telugu Translations (`te_reviewed=false`)** | Machine-generated spoken Telugu (`name_te`, `description_te`) will be marked `te_reviewed=false`. | Approve or refine Telugu names in Admin. |
+| **Pepper Fish** (`pepper-fish`) | Seeded at **₹450** (`45000` paise), `is_available=false`, `needs_owner_review=true` (other fish dishes are ₹240–₹250). | Confirm whether ₹450 is intentional or correct the misprint and enable availability. |
+| **Chilli Mutton** (`chilli-mutton`) | Seeded with `base_price_paise = NULL`, `is_available=false`, `needs_owner_review=true`. Never shown as ₹0 or orderable. | Confirm price (check if ₹450 like Mutton 65) and enable availability. |
+| **Thiphy Paneer** (`thiphy-paneer`) | Kept spelling as printed (`₹250`), `needs_owner_review=true`. | Confirm exact dish name. |
+| **Family Pack & Jumbo Biryani** (4 combos) | Soft drinks ("250 ml Soft Drinks 2") stored as text description & `combo_items` (`250 ml Soft Drinks x 2`), `needs_owner_review=true`. | Confirm combo drink wording and stock linkage. |
+
+## 4. Spelling Corrections Applied (Owner May Revert)
+
+- `Curd Ruce` → `Curd Rice`
+- `Drumstic` → `Drumstick`
+- `Sezvan` → `Schezwan`
+- `Capcicum` → `Capsicum`
+- `Kaaju` / `Kaju` → kept consistent (`Cashew` / `Kaju` as listed per dish)
+- `Chill Prawns` → `Chilli Prawns`
+- `Peace` → `Piece`
+- `Manchew` → `Manchow`
+- `Moglai` → `Mughlai` (`mughlai-chicken-boneless` carries review note so owner may revert)
+- Regional names kept as printed: `Kasturi Murga`, `Kodi Vepudu`, `Malaysian`.
+
+## 5. Telugu Translations (`te_reviewed = false`)
+
+All **178** seeded menu items carry spoken Telugu `name_te` (and `description_te` on combos) with `te_reviewed = false` so the owner or local staff can approve or refine them in Admin.
