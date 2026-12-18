@@ -8,10 +8,14 @@
 - [x] `FoundationIntegrationTest`: CORS preflight (`OPTIONS`) allows `http://localhost:5173`
 - [x] `FoundationIntegrationTest`: Unauthenticated protected route returns `401` with standard `ApiErrorResponse`
 - [x] `GlobalExceptionHandlerTest`: 404 (`RESOURCE_NOT_FOUND`), 409 (`BUSINESS_CONFLICT`), 400 (`VALIDATION_ERROR` with `fieldErrors`), and 500 (`INTERNAL_ERROR`) verified (4/4 passing)
-- [x] Frontend production build (`npm run build`) succeeded (`vite build`, 0 errors)
-- [x] Live server HTTP check: `GET http://localhost:8080/api/v1/health` with `Origin: http://localhost:5173` returned `200` and `Access-Control-Allow-Origin: http://localhost:5173`; `GET http://localhost:8080/api/v1/settings/public` returned `200`; `GET http://localhost:5173/` returned `200`
+- [x] Live server HTTP check: `GET http://localhost:8080/api/v1/health` with `Origin: http://localhost:5173` returned `200` and `Access-Control-Allow-Origin: http://localhost:5173`
+
+### Phase 2 — Design System & i18n
+- [x] `i18n.test.js` (4/4 passing): full key parity and non-empty values between `en.json` and `te.json`, `localStorage` persistence (`smart_dhaba_lang`) + `<html lang>` sync, English fallback for missing Telugu strings, and paise-to-rupees formatting (`null`/`0` never rendered as `₹0`)
+- [x] `DesignSystem.test.jsx` (7/7 passing): `FoodCard` Half/Full variant switching, null-price unavailable safety, Telugu item/variant rendering, `DietDot` (`VEG`/`NON_VEG`/`EGG`) accessible labels, `Input` validation error wiring, `Modal`/`Drawer` Escape handling, and `StyleGuidePage` English/Telugu toggle
+- [x] Frontend production build (`npm run build`) succeeded (`vite build` with route-level code splitting, 0 errors)
 
 ## Manual Browser & Responsive Verification
 
-- [ ] Phase 1: Browser opens `http://localhost:5173` and receives `200 OK` from `GET /api/v1/health` (not verified via browser automation because Chrome remote debugging was unavailable)
-- [ ] Phase 1: Landing page visually inspected at `360px`, `768px`, and `1024px` in the green-and-cream palette (needs manual browser check)
+- [ ] Phase 1: Browser opens `http://localhost:5173` and receives `200 OK` from `GET /api/v1/health` (Chrome remote debugging unavailable during automation)
+- [ ] Phase 2: Visual check of `/style-guide` and `/` in English and Telugu at `360px`, `768px`, and `1024px` for zero text clipping (open `http://localhost:5173/style-guide` in browser)
