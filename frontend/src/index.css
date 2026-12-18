@@ -10,10 +10,14 @@
   --color-muted-mustard: #D8A85B;
   --color-soft-sage: #DCE5D9;
   --color-terracotta: #B66C4B;
+  --color-restrained-red: #8C2D2D;
 
   --font-display: "Playfair Display", Georgia, serif;
   --font-sans: "Inter", "Noto Sans Telugu", system-ui, -apple-system, sans-serif;
-  --font-telugu: "Noto Sans Telugu", "Inter", sans-serif;
+  --font-telugu: "Noto Sans Telugu", "Inter", system-ui, sans-serif;
+
+  --shadow-warm-sm: 0 2px 8px rgba(61, 51, 40, 0.06);
+  --shadow-warm-md: 0 6px 20px rgba(61, 51, 40, 0.09);
 }
 
 @layer base {
@@ -21,9 +25,34 @@
     font-family: var(--font-sans);
     background-color: var(--color-warm-cream);
     color: var(--color-dark-brown);
+    line-height: 1.5;
+  }
+
+  html[lang="te"] {
+    font-family: var(--font-telugu);
+    line-height: 1.7;
+  }
+
+  html[lang="te"] button,
+  html[lang="te"] input,
+  html[lang="te"] select,
+  html[lang="te"] textarea {
+    line-height: 1.65;
   }
 
   h1, h2, h3, .font-editorial {
     font-family: var(--font-display);
   }
+
+  html[lang="te"] h1,
+  html[lang="te"] h2,
+  html[lang="te"] h3,
+  html[lang="te"] .font-editorial {
+    font-family: var(--font-telugu);
+    line-height: 1.5;
+  }
+}
+
+.paper-divider {
+  border-color: rgba(121, 84, 58, 0.22);
 }

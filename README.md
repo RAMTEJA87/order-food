@@ -85,9 +85,16 @@ Open `http://localhost:5173` in your browser to view the landing page and live A
 ### 5. Run Tests
 
 ```bash
+# Backend integration & unit tests
 cd backend
 mvn test
+
+# Frontend design system & i18n tests
+cd frontend
+npm test
 ```
+
+Browse the interactive design system & English/Telugu component showcase at `http://localhost:5173/style-guide`.
 
 ## Documentation Index
 
