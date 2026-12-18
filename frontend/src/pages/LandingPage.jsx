@@ -102,13 +102,14 @@ export default function LandingPage() {
               )}
 
               <div className="pt-2 flex flex-col sm:flex-row flex-wrap gap-3">
-                <Button
-                  variant="primary"
-                  disabled
-                  leftIcon={<UtensilsCrossed className="w-4 h-4" aria-hidden="true" />}
-                >
-                  {t('landing.browseMenuSoon')}
-                </Button>
+                <Link to="/menu" className="inline-flex">
+                  <Button
+                    variant="primary"
+                    leftIcon={<UtensilsCrossed className="w-4 h-4" aria-hidden="true" />}
+                  >
+                    {t('common.openMenu')}
+                  </Button>
+                </Link>
                 <Link to="/style-guide" className="inline-flex">
                   <Button
                     variant="secondary"

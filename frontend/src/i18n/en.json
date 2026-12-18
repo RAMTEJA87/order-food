@@ -117,5 +117,56 @@
     "sampleSelectLabel": "Order Mode",
     "dineInOption": "Dine-in (Table Service)",
     "takeawayOption": "Takeaway (Parcel)"
+  },
+  "menu": {
+    "title": "Our Menu",
+    "lastUpdated": "Last price update: {{date}}",
+    "cateringBanner": "Party orders and outdoor catering: call {{phone}}",
+    "familyPacksTitle": "Family & Jumbo Packs",
+    "familyPacksSubtitle": "Generous biryani packs curated for families and group dining.",
+    "emptyDrinksNote": "Beverages are currently updated at the counter. Ask your server or check back soon.",
+    "filters": {
+      "all": "All",
+      "veg": "Veg",
+      "nonVeg": "Non-Veg",
+      "egg": "Egg",
+      "starters": "Starters",
+      "biryani": "Biryani",
+      "curries": "Curries",
+      "breads": "Breads"
+    },
+    "spice": {
+      "NO_SPICE": "No spice",
+      "MILD": "Mild",
+      "MEDIUM": "Medium",
+      "SPICY": "Spicy",
+      "EXTRA_SPICY": "Extra spicy"
+    },
+    "addonsHeading": "Add-ons",
+    "addonsPending": "Add-ons are currently unavailable until prices are set by the owner.",
+    "instructionsLabel": "Special Instructions",
+    "instructionsPlaceholder": "e.g., less oil, extra crispy (max 200 chars)",
+    "quantity": "Quantity",
+    "itemCount": "{{count}} items"
+  },
+  "cart": {
+    "title": "Group Order Cart",
+    "emptyTitle": "Your cart is empty",
+    "emptyDescription": "Add dishes from the menu to start a combined group order.",
+    "browseMenu": "Browse Menu",
+    "subtotal": "Subtotal",
+    "gst": "GST",
+    "serviceCharge": "Service Charge",
+    "total": "Total",
+    "recalculating": "Updating totals from kitchen pricing…",
+    "breadSuggestionTitle": "Pair your curry with fresh Indian breads",
+    "breadSuggestionBody": "Your order includes curries without any bread. Would you like to add Rotis, Naan, or Pulkas?",
+    "browseBreads": "View Breads",
+    "proceedCheckout": "Proceed to Checkout",
+    "clearCart": "Clear Cart",
+    "removeItem": "Remove",
+    "editItem": "Edit",
+    "viewCart": "View Full Cart",
+    "paymentNote": "No online payment required now. Cashier settles payment at the counter."
   }
 }

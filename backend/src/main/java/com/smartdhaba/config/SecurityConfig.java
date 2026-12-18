@@ -49,6 +49,7 @@ public class SecurityConfig {
                         "/api/v1/addons",
                         "/actuator/health"
                 ).permitAll()
+                .requestMatchers(HttpMethod.POST, "/api/v1/cart/quote").permitAll()
                 .requestMatchers("/api/v1/admin/**").hasRole("ADMIN")
                 .anyRequest().authenticated()
             )
